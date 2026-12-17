@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">纸净扫描</string>
+    <string name="btn_camera">拍照扫描</string>
+    <string name="btn_gallery">从相册选择</string>
+    <string name="btn_save">保存图片</string>
+    <string name="btn_pdf">导出 PDF</string>
+    <string name="btn_reset">重新选择</string>
+    <string name="tip_empty">把纸质文件变成清晰扫描件</string>
+    <string name="tip_processing">正在处理…</string>
+    <string name="toast_saved">已保存到相册</string>
+    <string name="toast_pdf">PDF 已保存</string>
+    <string name="toast_error">处理失败，请换一张照片试试</string>
+</resources>

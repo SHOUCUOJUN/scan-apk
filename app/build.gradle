@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// 正式签名：密钥在工程根 signing/，密码从本地文件读取，不写进脚本（已被 signing/.gitignore 忽略）
+// 兼容两种编译位置：工程内编译(../signing) 与 英文路径副本(../signing)
+def signingDir = file('../signing').exists() ? file('../signing') : file('../../signing')
+def releaseStorePassword = new File(signingDir, '.password.txt').text.trim()
+
+android {
+    namespace 'com.example.scanapp'
+    compileSdk 34
+
+    signingConfigs {
+        release {
+            storeFile new File(signingDir, 'scanapp-release.jks')
+            storePassword releaseStorePassword
+            keyAlias 'shoucuojun'
+            keyPassword releaseStorePassword
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.example.scanapp"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "0.1"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.10.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.activity:activity-ktx:1.8.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.2'
+    // ML Kit 中文文字识别（bundled 离线版，模型随 APK 打包，不联网不上传）
+    implementation 'com.google.mlkit:text-recognition-chinese:16.0.1'
+}

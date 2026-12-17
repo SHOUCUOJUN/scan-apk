@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:padding="22dp">
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="纸净扫描"
+        android:textColor="@color/text_main"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/privacyBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="● 纯本地"
+        android:textColor="#AEB3BD"
+        android:textSize="10sp"
+        android:background="@drawable/bg_privacy_pill"
+        android:paddingStart="11dp"
+        android:paddingEnd="11dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        app:layout_constraintTop_toTopOf="@id/title"
+        app:layout_constraintBottom_toBottomOf="@id/title"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/subtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="本地处理 · 不联网 · 无水印"
+        android:textColor="@color/text_sub"
+        android:textSize="11.5sp"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="9dp" />
+
+    <FrameLayout
+        android:id="@+id/previewFrame"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_preview_card"
+        app:layout_constraintTop_toBottomOf="@id/subtitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/thumbBar"
+        android:layout_marginTop="22dp"
+        android:layout_marginBottom="12dp">
+
+        <ImageView
+            android:id="@+id/preview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:padding="10dp" />
+
+        <LinearLayout
+            android:id="@+id/emptyState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp">
+
+            <ImageView
+                android:layout_width="74dp"
+                android:layout_height="74dp"
+                android:background="@drawable/bg_empty_icon"
+                android:src="@drawable/ic_doc"
+                android:scaleType="center"
+                android:layout_marginBottom="18dp" />
+
+            <TextView
+                android:id="@+id/emptyTip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tip_empty"
+                android:textColor="@color/text_main"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="拍照或从相册选一张照片\n全部在本机完成，不上传"
+                android:textColor="@color/text_sub"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginTop="9dp" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/thumbBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toBottomOf="@id/previewFrame"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btnCamera">
+
+        <TextView
+            android:id="@+id/countLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="已选 0 张"
+            android:textColor="@color/text_sub"
+            android:textSize="12sp"
+            android:layout_marginEnd="10dp" />
+
+        <HorizontalScrollView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/thumbList"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnCamera"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:background="@drawable/bg_primary_button"
+        android:drawableStart="@drawable/ic_camera"
+        android:drawablePadding="9dp"
+        android:paddingStart="16dp"
+        android:text="@string/btn_camera"
+        android:textColor="@color/primary_btn_text"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:stateListAnimator="@null"
+        app:layout_constraintTop_toBottomOf="@id/thumbBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="12dp" />
+
+    <Button
+        android:id="@+id/btnGallery"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_glass_button"
+        android:drawableStart="@drawable/ic_image"
+        android:drawablePadding="7dp"
+        android:paddingStart="14dp"
+        android:text="@string/btn_gallery"
+        android:textColor="#C9CDD6"
+        android:textSize="12.5sp"
+        android:stateListAnimator="@null"
+        app:layout_constraintTop_toBottomOf="@id/btnCamera"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="10dp" />
+
+    <LinearLayout
+        android:id="@+id/modeBar"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_preview_card"
+        app:layout_constraintTop_toBottomOf="@id/btnGallery"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="10dp"
+        android:padding="4dp">
+
+        <Button
+            android:id="@+id/modeEnhance"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_mode_selected"
+            android:text="图像修复"
+            android:textColor="@color/primary_btn_text"
+            android:textSize="12.5sp"
+            android:textStyle="bold"
+            android:stateListAnimator="@null"
+            android:layout_marginEnd="3dp" />
+
+        <Button
+            android:id="@+id/modeOcr"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_glass_button"
+            android:text="文字重排 OCR"
+            android:textColor="#C9CDD6"
+            android:textSize="12.5sp"
+            android:stateListAnimator="@null"
+            android:layout_marginStart="3dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/buttonBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/modeBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginTop="10dp">
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_glass_button_selector"
+            android:text="@string/btn_save"
+            android:textColor="#C9CDD6"
+            android:textSize="12.5sp"
+            android:stateListAnimator="@null"
+            android:enabled="false"
+            android:layout_marginEnd="5dp" />
+
+        <Button
+            android:id="@+id/btnPdf"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_glass_button_selector"
+            android:text="@string/btn_pdf"
+            android:textColor="#C9CDD6"
+            android:textSize="12.5sp"
+            android:stateListAnimator="@null"
+            android:enabled="false"
+            android:layout_marginStart="5dp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

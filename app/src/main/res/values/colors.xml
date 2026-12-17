@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#FF6B5E</color>
+    <color name="brand_dark">#E85B4E</color>
+    <color name="bg">#101114</color>
+    <color name="card">#181A1E</color>
+    <color name="stroke">#2A2E3A</color>
+    <color name="text_main">#F3F4F6</color>
+    <color name="text_sub">#797E89</color>
+    <color name="green">#34D399</color>
+    <color name="glass">#0FFFFFFF</color>
+    <color name="glass_stroke">#1FFFFFFF</color>
+    <!-- A方案：白色主按钮 -->
+    <color name="primary_btn_bg">#F3F4F6</color>
+    <color name="primary_btn_text">#15161A</color>
+</resources>
