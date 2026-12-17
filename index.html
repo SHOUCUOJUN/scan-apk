@@ -121,12 +121,10 @@ section h2{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
 .feature h3{font-size:15px;margin:0 0 6px}
 .feature p{font-size:13px;color:var(--muted);margin:0}
 
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.shot{
-  aspect-ratio:9/16;background:var(--card);border:1px dashed var(--line);
-  border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
-  color:var(--muted);font-size:12px;text-align:center;padding:16px;
-}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:520px;margin:0 auto}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:0}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:12px;color:var(--muted);text-align:center;padding:10px;border-top:1px solid var(--line)}
 
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{
@@ -217,12 +215,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </section>
 
   <section id="screenshots">
-    <h2>截图</h2>
-    <p class="section-sub">把下面的占位框换成真实截图：把 .shot 的 div 改成 img 标签即可。</p>
+    <h2>界面预览</h2>
+    <p class="section-sub">两种模式一键切换，界面干净无广告。</p>
     <div class="shots">
-      <div class="shot">截图 1<br>替换成 &lt;img&gt;</div>
-      <div class="shot">截图 2<br>替换成 &lt;img&gt;</div>
-      <div class="shot">截图 3<br>替换成 &lt;img&gt;</div>
+      <figure class="shot">
+        <img src="assets/screenshot-enhance.jpg" alt="纸净扫描 图像修复模式界面" loading="lazy">
+        <figcaption>图像修复 · 保留原件样貌</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/screenshot-ocr.jpg" alt="纸净扫描 OCR 文字重排模式界面" loading="lazy">
+        <figcaption>OCR 文字重排 · 识别后重新排版</figcaption>
+      </figure>
     </div>
   </section>
 
