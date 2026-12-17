@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<!--
+===============================================================================
+ GitHub Pages APK 下载落地页骨架  ·  单文件 / 零依赖 / 零构建
+===============================================================================
+ 使用前全局替换以下占位符（注意保留两侧大括号一起替换掉）：
+
+   纸净扫描          应用名，例如：图片转扫描
+   把照片变成清晰扫描件，支持中文 OCR 文字重排，纯本地离线运行     一句话介绍，20-40 字，会进 SEO 描述
+   SHOUCUOJUN       GitHub 用户名
+   scan-apk              仓库名
+   scanner.apk      Release 资源里的 APK 文件名，必须完全一致
+   0.1.0           当前版本号，例如：1.2.0
+   2026-12-18       更新日期，例如：2026-12-17
+   46.3 MB          APK 大小，例如：4.8 MB
+   Android 7.0       最低安卓版本，例如：Android 8.0
+   https://SHOUCUOJUN.github.io/scan-apk/          页面最终网址，例如：https://用户名.github.io/仓库名/
+
+ 发版时只需要改：0.1.0 / 2026-12-18 / 46.3 MB 和下方更新日志。
+ 下载地址用 releases/latest/download/ 永久直链，APK 文件名不变就不用改链接。
+
+ 部署步骤见文件末尾的注释。
+===============================================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纸净扫描 - 把照片变成清晰扫描件，支持中文 OCR 文字重排，纯本地离线运行 | 手搓君</title>
+<meta name="description" content="纸净扫描：把照片变成清晰扫描件，支持中文 OCR 文字重排，纯本地离线运行。免费下载 Android APK，纯本地运行，无广告无追踪。">
+<meta name="keywords" content="纸净扫描,安卓工具,APK下载,手搓,离线工具">
+<meta name="author" content="手搓君">
+<meta name="robots" content="index,follow">
+
+<!-- 社交分享卡片：发到小红书 / V2EX / 知乎时显示 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="纸净扫描 - 把照片变成清晰扫描件，支持中文 OCR 文字重排，纯本地离线运行">
+<meta property="og:description" content="免费下载，纯本地运行，无广告无追踪。">
+<meta property="og:url" content="https://SHOUCUOJUN.github.io/scan-apk/">
+<meta property="og:site_name" content="手搓君">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://SHOUCUOJUN.github.io/scan-apk/">
+
+<!-- 结构化数据：有助于 Google / Bing 识别这是一个软件下载页 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "纸净扫描",
+  "description": "把照片变成清晰扫描件，支持中文 OCR 文字重排，纯本地离线运行",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Android",
+  "softwareVersion": "0.1.0",
+  "downloadUrl": "https://github.com/SHOUCUOJUN/scan-apk/releases/latest/download/scanner.apk",
+  "author": { "@type": "Person", "name": "手搓君" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
+
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --fg:#1c2026; --muted:#667085; --line:#e5e8ee;
+  --brand:#2563eb; --brand-hover:#1d4ed8; --brand-soft:#eff4ff; --on-brand:#fff;
+  --ok:#0f8a5f; --ok-soft:#eaf8f1; --warn:#b25e09; --warn-soft:#fff6e8;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1115; --card:#1a1d24; --fg:#eceef2; --muted:#a2a9b8; --line:#2b303a;
+    --brand:#6d9dfb; --brand-hover:#8ab2ff; --brand-soft:#1b2740; --on-brand:#0f1115;
+    --ok:#5fd0a2; --ok-soft:#143027; --warn:#e6a55c; --warn-soft:#332718;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+
+header{border-bottom:1px solid var(--line);background:var(--card)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:600;font-size:15px;color:var(--fg)}
+.logo span{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+
+.hero{padding:64px 0 40px;text-align:center}
+.hero h1{font-size:36px;line-height:1.25;margin:0 0 14px;letter-spacing:-.02em}
+.hero p{font-size:17px;color:var(--muted);margin:0 auto 24px;max-width:620px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+.tag{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  padding:13px 28px;border-radius:10px;font-size:15px;font-weight:600;
+  background:var(--brand);color:var(--on-brand);transition:background .15s;
+}
+.btn:hover{background:var(--brand-hover);text-decoration:none;color:var(--on-brand)}
+.btn svg{width:18px;height:18px}
+.btn-ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);color:var(--brand)}
+.meta{margin-top:14px;font-size:13px;color:var(--muted)}
+.meta b{font-weight:500;color:var(--fg)}
+
+.notice{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--warn-soft);color:var(--warn);
+  border-radius:10px;padding:12px 16px;font-size:13px;margin:0 0 48px;
+}
+.notice svg{width:16px;height:16px;flex:none;margin-top:3px}
+
+section{margin:0 0 56px;scroll-margin-top:24px}
+section h2{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+.section-sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.feature h3{font-size:15px;margin:0 0 6px}
+.feature p{font-size:13px;color:var(--muted);margin:0}
+
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.shot{
+  aspect-ratio:9/16;background:var(--card);border:1px dashed var(--line);
+  border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:12px;text-align:center;padding:16px;
+}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px 18px 16px 56px;margin-bottom:10px;font-size:14px;
+}
+.steps li::before{
+  counter-increment:s;content:counter(s);position:absolute;left:18px;top:16px;
+  width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand);
+  font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;
+}
+.steps b{font-weight:600}
+
+.log{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.log-item{padding:16px 20px;border-bottom:1px solid var(--line)}
+.log-item:last-child{border-bottom:0}
+.log-ver{font-size:14px;font-weight:600}
+.log-date{font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}
+.log-item ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-size:14px;font-weight:500}
+details p{font-size:13px;color:var(--muted);margin:10px 0 0}
+
+.privacy{background:var(--ok-soft);color:var(--ok);border-radius:var(--radius);padding:18px 20px;font-size:14px}
+.privacy b{font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+@media (max-width:600px){
+  .hero{padding:44px 0 32px}
+  .hero h1{font-size:28px}
+  .btn{width:100%}
+  .hero-actions{display:grid;gap:10px;max-width:320px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">纸净扫描<span>手搓君</span></div>
+    <a href="https://github.com/SHOUCUOJUN/scan-apk">GitHub 源码</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <h1>纸净扫描</h1>
+    <p>把照片变成清晰扫描件，支持中文 OCR 文字重排，纯本地离线运行</p>
+    <div class="tags">
+      <span class="tag">免费</span>
+      <span class="tag">无广告</span>
+      <span class="tag">纯本地</span>
+      <span class="tag">开源</span>
+    </div>
+    <div class="hero-actions">
+      <!-- 永久直链：永远指向最新 Release；保证 APK 文件名在各版本中不变 -->
+      <a class="btn" href="https://github.com/SHOUCUOJUN/scan-apk/releases/latest/download/scanner.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        下载最新版 APK
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/SHOUCUOJUN/scan-apk/releases">查看历史版本</a>
+    </div>
+    <div class="meta">
+      版本 <b>0.1.0</b> · 更新于 <b>2026-12-18</b> · <b>46.3 MB</b> · 需 <b>Android 7.0</b> 以上
+    </div>
+  </div>
+
+  <div class="notice">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>
+    <span>这是个人利用业余时间手搓的小工具，非任何官方产品。APK 未经过应用商店审核，安装时系统可能提示风险，属正常现象。</span>
+  </div>
+
+  <section id="features">
+    <h2>能做什么</h2>
+    <p class="section-sub">把付费软件里的功能，手搓成一个独立小 app。</p>
+    <div class="grid">
+      <div class="feature"><h3>图像修复</h3><p>自动拉正、去除阴影，保留原件样貌，适合合同证件票据。</p></div>
+      <div class="feature"><h3>OCR 文字重排</h3><p>识别中文并重新排版到干净 A4，可校对后再导出。</p></div>
+      <div class="feature"><h3>批量处理</h3><p>拍照或相册多选多张，一次处理，缩略图预览切换。</p></div>
+      <div class="feature"><h3>导出 JPG / PDF</h3><p>保存清晰图片到相册，或合并多页导出为一个 PDF。</p></div>
+      <div class="feature"><h3>完全离线</h3><p>所有处理在本地完成，断网可用，不上传任何数据。</p></div>
+      <div class="feature"><h3>免费无广告</h3><p>无广告、无追踪、无会员墙，源码公开可查。</p></div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <h2>截图</h2>
+    <p class="section-sub">把下面的占位框换成真实截图：把 .shot 的 div 改成 img 标签即可。</p>
+    <div class="shots">
+      <div class="shot">截图 1<br>替换成 &lt;img&gt;</div>
+      <div class="shot">截图 2<br>替换成 &lt;img&gt;</div>
+      <div class="shot">截图 3<br>替换成 &lt;img&gt;</div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>怎么安装</h2>
+    <p class="section-sub">从 GitHub 直接下载的 APK 需要手动允许安装，一共三步。</p>
+    <ol class="steps">
+      <li><b>点上面的下载按钮</b>，等 APK 下载完成。</li>
+      <li>打开 APK 时如果提示「禁止安装未知应用」，点<b>设置 → 允许该来源安装</b>，再返回继续。</li>
+      <li>如果弹出 Play Protect 风险提示，选<b>仍要安装</b>即可。<span style="color:var(--muted)">（侧载应用都会提示，不是病毒。）</span></li>
+      <li>安装完成。<b>以后更新</b>直接回这个页面下载新版，覆盖安装即可，无需卸载。</li>
+    </ol>
+  </section>
+
+  <section id="changelog">
+    <h2>更新日志</h2>
+    <p class="section-sub">每次发版在这里加一条，旧版本可以留着。</p>
+    <div class="log">
+      <div class="log-item">
+        <div class="log-ver">v0.1.0 <span class="log-date">2026-12-18</span></div>
+        <ul>
+          <li>首个公开版本</li>
+          <li>图像修复：拉正、去阴影，保留原件样貌</li>
+          <li>OCR 文字重排：中文识别 + 校对 + 导出干净 A4</li>
+          <li>拍照 / 相册多图批量处理、缩略图预览</li>
+          <li>保存 JPG、多页合并导出 PDF</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <details>
+      <summary>为什么不麻烦，不直接上应用商店？</summary>
+      <p>国内应用商店上架需要软件著作权和 APP 备案，个人开发者门槛较高。先把工具做出来给大家用，资质后面慢慢补。</p>
+    </details>
+    <details>
+      <summary>我的数据会上传吗？</summary>
+      <p>不会。应用纯本地运行，没有服务器，不收集任何信息，也不需要登录。</p>
+    </details>
+    <details>
+      <summary>怎么确认下载的是我发布的那份？</summary>
+      <p>每个 Release 都可以附一个 SHA-256 校验值。核对方法：在电脑上执行 <code>certutil -hashfile 文件名.apk SHA256</code>（Windows）或 <code>shasum -a 256 文件名.apk</code>（macOS）。</p>
+    </details>
+    <details>
+      <summary>安装失败 / 打开闪退怎么办？</summary>
+      <p>先确认系统版本满足 Android 7.0。若提示「应用未安装」，多半是旧版签名不同，卸载旧版再装。其他问题去 GitHub 提 Issue。</p>
+    </details>
+  </section>
+
+  <section id="privacy">
+    <div class="privacy">
+      <b>隐私说明：</b>本应用无网络权限请求、无第三方 SDK、无账号体系、无广告。所有文件仅保存在你的手机本地。源码公开可查。
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>由 手搓君 手搓 · 无广告 · 无追踪</span>
+    <span><a href="https://github.com/SHOUCUOJUN/scan-apk">源码</a> · <a href="https://github.com/SHOUCUOJUN/scan-apk/issues">反馈问题</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
